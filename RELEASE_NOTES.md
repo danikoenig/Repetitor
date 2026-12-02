@@ -1,5 +1,8 @@
 Free quad random quantized note generator for macOS (Apple Silicon), VST3, CLAP and Audio Unit (MIDI FX). By Dani Koenig.
 
+### New in v1.5.6
+- Manuals (EN and DE) updated: new screenshot with the orange frame
+
 ### New in v1.5.5
 - **Frame**: the window now has the same 4 px orange frame as Gain, Dub Delay and Remember, so all plugins share one look
 
