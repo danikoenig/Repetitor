@@ -13,7 +13,7 @@ Free quad random quantized note generator for macOS (Apple Silicon), VST3, CLAP 
 ### v1.5.3
 - **Manuals** (EN + DE) regenerated: now mention the CLAP format and the CLAP install folder
 
-**Download `Repetitor-Installer.pkg`** and double-click it. macOS blocks it the first time: open System Settings > Privacy & Security and click "Open Anyway". Full guide: see INSTALL.txt in the ZIP or in the repository.
+**Download `Repetitor-Installer.pkg`** and double-click it. Full guide: see INSTALL.txt in the ZIP or in the repository.
 
 ### New in v1.5.2
 - **CLAP format** (Bitwig, Reaper ...) in addition to VST3 and Audio Unit. The installer puts it in /Library/Audio/Plug-Ins/CLAP.

@@ -136,7 +136,6 @@ T = {
  ],
  "install": "Install",
  "install_text": ("Download <b>Repetitor-Installer.pkg</b> from github.com/danikoenig/Repetitor/releases and double-click it. "
-                  "macOS blocks it the first time: System Settings &gt; Privacy &amp; Security &gt; <i>Open Anyway</i>. "
                   "The installer puts Repetitor and Repetitor Instrument into the VST3, Components and CLAP folders. "
                   "Restart the DAW and rescan the plugins. To remove everything, use Repetitor-Uninstaller.pkg. "
                   "Requirements: Apple Silicon Mac (M1 or newer), macOS 11 or newer."),
@@ -234,7 +233,6 @@ T = {
  ],
  "install": "Installation",
  "install_text": ("Lade <b>Repetitor-Installer.pkg</b> von github.com/danikoenig/Repetitor/releases und doppelklicke es. "
-                  "macOS blockiert es beim ersten Mal: Systemeinstellungen &gt; Datenschutz &amp; Sicherheit &gt; <i>Dennoch öffnen</i>. "
                   "Der Installer legt Repetitor und Repetitor Instrument in die Ordner VST3, Components und CLAP. "
                   "DAW neu starten und Plugins neu scannen. Entfernen: Repetitor-Uninstaller.pkg. "
                   "Voraussetzungen: Mac mit Apple Silicon (M1 oder neuer), macOS 11 oder neuer."),
