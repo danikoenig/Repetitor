@@ -339,6 +339,8 @@ void RepetitorProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
 
     // MIDI-Eingang: Noten sind Trigger (wie die Trigger-Eingaenge am Modul, normalisiert)
     const bool split = (int) p (ParamIDs::inMode) == 1;
+    keyRange.process (midi);
+    const int first = keyRange.note();
     const bool thru = p (ParamIDs::thru) > 0.5f;
     for (const auto meta : midi)
     {
@@ -350,7 +352,7 @@ void RepetitorProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::M
             {
                 if ((int) p (ParamIDs::chSrc (ch)) != 0)
                     continue;
-                if (split && msg.getNoteNumber() != 36 + ch)
+                if (split && msg.getNoteNumber() != first + ch)
                     continue;
                 events.push_back ({ pos, ch, 0, msg.getVelocity(), msg.getNoteNumber() });
             }
@@ -432,6 +434,7 @@ void RepetitorProcessor::getStateInformation (juce::MemoryBlock& dest)
 {
     auto state = apvts.copyState();
     juce::ValueTree loops ("Loops");
+    loops.setProperty ("keyBase", keyRange.note(), nullptr);
     for (int ch = 0; ch < numChannels; ++ch)
     {
         juce::String ps, gs;
@@ -462,6 +465,7 @@ void RepetitorProcessor::setStateInformation (const void* data, int size)
     if (! state.hasType (apvts.state.getType()))
         return;
 
+    keyRange.set (state.getChildWithName ("Loops").getProperty ("keyBase", KeyRange::standard));
     if (auto loops = state.getChildWithName ("Loops"); loops.isValid())
     {
         uiScale.store (juce::jlimit (0.6f, 2.0f, (float) loops.getProperty ("uiScale", 1.0f)));

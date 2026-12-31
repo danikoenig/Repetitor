@@ -8,6 +8,8 @@
 constexpr int numChannels = 4;
 constexpr int maxSteps = 32;
 
+#include "KeyRange.h"
+
 namespace ParamIDs
 {
     // Global
@@ -99,6 +101,7 @@ public:
     void getStateInformation (juce::MemoryBlock&) override;
     void setStateInformation (const void*, int) override;
 
+    KeyRange keyRange;   // Kanal 1 bei INPUT = eine Note pro Kanal
     juce::AudioProcessorValueTreeState apvts;
 
     // Bedienung aus dem GUI

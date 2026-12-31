@@ -1,5 +1,10 @@
 Free quad random quantized note generator for macOS (Apple Silicon), VST3, CLAP and Audio Unit (MIDI FX). By Dani Koenig.
 
+### New in v1.6.0
+- **KEYBOARD RANGE** in the menu (three lines, top right): puts channel 1 on C0, C1, C2, C3 or C4 when INPUT uses one note per channel, so small keyboards reach all four without octave buttons
+- **Learn**: press a key and channel 1 sits there, channels 2 to 4 on the next three
+- **Start new instances on** remembers your choice for KEEPER, CHOP, CHOPPER and Repetitor. C1 stays the standard, older projects play as before
+
 ### New in v1.5.6
 - Manuals (EN and DE) updated: new screenshot with the orange frame
 

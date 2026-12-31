@@ -189,6 +189,9 @@ RepetitorEditor::RepetitorEditor (RepetitorProcessor& p)
     resetButton.onClick = [this] { processor.initAll(); };
     addAndMakeVisible (newButton);
     addAndMakeVisible (resetButton);
+    menuButton.setTooltip ("Settings: keyboard range");
+    menuButton.onClick = [this] { showMenu(); };
+    addAndMakeVisible (menuButton);
 
     // Pitch
     kRoot.setup   (*this, a, ParamIDs::root,   "Root",    pitchCol);
@@ -241,7 +244,6 @@ RepetitorEditor::RepetitorEditor (RepetitorProcessor& p)
     // MIDI
     inBox.addItemList ({ "ANY NOTE", "C1-D#1" }, 1);
     inBox.getProperties().set ("accent", midiCol.toString());
-    inBox.setTooltip ("ANY NOTE: every note triggers all MIDI IN channels. C1-D#1: C1 triggers channel 1, C#1 channel 2, D1 channel 3, D#1 channel 4.");
     addAndMakeVisible (inBox);
     inAtt = std::make_unique<juce::AudioProcessorValueTreeState::ComboBoxAttachment> (a, ParamIDs::inMode, inBox);
 
@@ -422,6 +424,8 @@ void RepetitorEditor::resized()
     processor.uiScale.store (scale);
     auto r = juce::Rectangle<int> (0, 0, W, H).reduced (margin, 0);
     auto header = r.removeFromTop (headerH);
+    menuButton.setBounds (header.removeFromRight (34).withSizeKeepingCentre (34, 30));
+    header.removeFromRight (8);
     newButton.setBounds (header.removeFromRight (84).withSizeKeepingCentre (84, 30));
     header.removeFromRight (8);
     resetButton.setBounds (header.removeFromRight (84).withSizeKeepingCentre (84, 30));
@@ -489,8 +493,43 @@ void RepetitorEditor::resized()
             c->setTransform (juce::AffineTransform::scale (scale));
 }
 
+void RepetitorEditor::MenuButton::paintButton (juce::Graphics& g, bool over, bool)
+{
+    auto r = getLocalBounds().toFloat().reduced (0.5f);
+    g.setColour (over ? cardBorder : card);
+    g.fillRoundedRectangle (r, 6.0f);
+    g.setColour (over ? accent : cardBorder.brighter (0.3f));
+    g.drawRoundedRectangle (r, 6.0f, 1.0f);
+    g.setColour (RepColours::text);
+    for (int i = -1; i <= 1; ++i) g.fillRect (r.getCentreX() - 7.0f, r.getCentreY() - 1.0f + (float) i * 5.0f, 14.0f, 2.0f);
+}
+
+void RepetitorEditor::showMenu()
+{
+    juce::PopupMenu m;
+    m.setLookAndFeel (&lnf);
+    processor.keyRange.addTo (m, "Channel 1", &lnf);
+    m.showMenuAsync (juce::PopupMenu::Options().withTargetComponent (menuButton).withMinimumWidth (200),
+                     [safe = juce::Component::SafePointer<RepetitorEditor> (this)] (int r)
+    {
+        if (safe == nullptr || r <= 0) return;
+        safe->processor.keyRange.handle (r, "Channel 1");
+        // der Bereich gilt nur bei einer Note pro Kanal, also gleich einschalten
+        if (auto* q = safe->processor.apvts.getParameter (ParamIDs::inMode)) if (r != 9006 && q->getValue() < 0.5f) q->setValueNotifyingHost (1.0f);
+    });
+}
+
 void RepetitorEditor::timerCallback()
 {
+    if (const int kb = processor.keyRange.note(), le = processor.keyRange.isLearning(); kb != lastKeyBase || (le != 0) != lastLearn)
+    {
+        lastKeyBase = kb; lastLearn = le != 0;
+        auto n = [kb] (int i) { return KeyRange::name (kb + i); };
+        inBox.changeItemText (2, lastLearn ? juce::String ("PRESS A KEY") : n (0) + "-" + n (3));
+        if (inBox.getSelectedId() == 2) inBox.setText (inBox.getItemText (1), juce::dontSendNotification);
+        inBox.setTooltip ("ANY NOTE: every note triggers all MIDI IN channels. " + n (0) + "-" + n (3) + ": " + n (0) + " triggers channel 1, " + n (1)
+                          + " channel 2, " + n (2) + " channel 3, " + n (3) + " channel 4. Move the range in the menu, top right.");
+    }
     auto& a = processor.apvts;
     const int fam = (int) a.getRawParameterValue (ParamIDs::family)->load();
     for (auto* s : { famSwitch.get(), flavSwitch.get(), countSwitch.get() })

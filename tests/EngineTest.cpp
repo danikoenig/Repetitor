@@ -52,6 +52,7 @@ int main()
     FakePlayHead ph;
     p.setPlayHead (&ph);
     p.prepareToPlay (48000.0, 512);
+    for (int c = 0; c < numChannels; ++c) setP (p, ParamIDs::chOn (c), 1.0f);   // seit 1.5.4 startet nur Kanal 1
 
     // Init-Werte von v1.5: Rate 1/16, Down/Up Mitte
     CHECK ((int) p.apvts.getRawParameterValue (ParamIDs::chSrc (0))->load() == defaultRate, "Init: Rate 1/16");
@@ -245,6 +246,20 @@ int main()
         CHECK (allDefault && ! q2.isCustom(), "INIT setzt alle Parameter zurueck");
     }
 
+    // KEYBOARD RANGE: Standard, Learn, Speichern, alte Projekte
+    {
+        const juce::File df = KeyRange::defaultFile(); const juce::String had = df.existsAsFile() ? df.loadFileAsString() : juce::String(); df.deleteFile();
+        RepetitorProcessor q; q.prepareToPlay (48000.0, 512);
+        auto count = [&] (int n) { juce::AudioBuffer<float> b (2, 512); juce::MidiBuffer m; m.addEvent (juce::MidiMessage::noteOn (1, n, 1.0f), 0); q.processBlock (b, m);
+                                   int c = 0; for (const auto e : m) if (e.getMessage().isNoteOn()) ++c; return c; };
+        setP (q, ParamIDs::inMode, 1.0f); for (int c = 0; c < numChannels; ++c) { setP (q, ParamIDs::chSrc (c), 0.0f); setP (q, ParamIDs::chOn (c), 1.0f); }
+        const int a = count (36), b0 = count (48); q.keyRange.set (48); const int c = count (36), d = count (51);
+        CHECK (a == 1 && b0 == 0 && c == 0 && d == 1, "KEYBOARD RANGE: vier Kanaele wandern mit");
+        q.keyRange.handle (9005, "Channel 1"); count (55); CHECK (q.keyRange.note() == 55, "KEYBOARD RANGE: Learn");
+        juce::MemoryBlock st; q.getStateInformation (st); RepetitorProcessor w; w.setStateInformation (st.getData(), (int) st.getSize());
+        CHECK (w.keyRange.note() == 55, "KEYBOARD RANGE: gespeichert");
+        if (had.isNotEmpty()) df.replaceWithText (had); else df.deleteFile();
+    }
     // GUI erstellen
     {
         std::unique_ptr<juce::AudioProcessorEditor> ed (p.createEditor());

@@ -17,7 +17,7 @@ When you hear something you like, turn Length down to loop the most recent notes
 - **4 channels**, each on its own MIDI channel (default 1-4), with its own colour and step display
 - **Rate per channel**: own speed synced to the DAW tempo (1/32 to 1 bar, triplets, default 1/16, runs as soon as you press play) or MIDI IN (every incoming note is a trigger)
 - **Gate per channel**: note length in % of the step, up to legato
-- **Input mode**: ANY NOTE triggers all MIDI IN channels, or C1-D#1 for one note per channel
+- **Input mode**: ANY NOTE triggers all MIDI IN channels, or C1-D#1 for one note per channel (the range can be moved in the menu, top right)
 - **Pitch**: Root, Octave, Spread (0 to 24 semitones), Down/Up (around, above or below the root), Octave offset per channel
 - **Velocity** and **Humanize** (random velocity variation)
 - **18 scales** on three switches: MAJOR / MINOR, Flavor (Major: Penta, Blues, Bright. Minor: Penta, Dorian, Dark), Count (few, more, all notes)

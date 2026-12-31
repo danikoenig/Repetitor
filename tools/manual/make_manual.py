@@ -97,6 +97,7 @@ T = {
   ]),
   ("midi", "MIDI", [
     ("INPUT", "ANY NOTE: every incoming note triggers all MIDI IN channels. C1-D#1: C1 triggers channel 1, C#1 channel 2, D1 channel 3, D#1 channel 4."),
+    ("KEYBOARD RANGE", "Menu (three lines, top right): channel 1 on C0, C1, C2, C3 or C4, the other three on the next keys, for small keyboards. Learn: press the key you want for channel 1. It also switches INPUT to one note per channel. It is saved with the project. 'Start new instances on' makes it the start for KEEPER, CHOP, CHOPPER and Repetitor."),
     ("THRU", "Also pass the incoming notes through."),
     ("Velocity", "Velocity of the notes. MIDI IN channels use the velocity of the incoming note."),
     ("Humanize", "Random velocity variation per note (up to ±40), so it sounds less mechanical."),
@@ -194,6 +195,7 @@ T = {
   ]),
   ("midi", "MIDI", [
     ("INPUT", "ANY NOTE: Jede Eingangsnote triggert alle MIDI-IN-Kanäle. C1-D#1: C1 triggert Kanal 1, C#1 Kanal 2, D1 Kanal 3, D#1 Kanal 4."),
+    ("KEYBOARD RANGE", "Menü (drei Striche oben rechts): Kanal 1 auf C0, C1, C2, C3 oder C4, die anderen drei auf den nächsten Tasten, für kleine Keyboards. Learn: die Taste für Kanal 1 drücken. Dabei schaltet INPUT auf eine Note pro Kanal. Gespeichert wird es im Projekt. «Start new instances on» macht es zum Startwert für KEEPER, CHOP, CHOPPER und Repetitor."),
     ("THRU", "Die Eingangsnoten zusätzlich durchlassen."),
     ("Velocity", "Velocity der Noten. MIDI-IN-Kanäle nehmen die Velocity der Eingangsnote."),
     ("Humanize", "Zufällige Velocity-Schwankung pro Note (bis ±40), damit es weniger mechanisch klingt."),

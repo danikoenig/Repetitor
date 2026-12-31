@@ -58,6 +58,15 @@ private:
     juce::TooltipWindow tooltips { this, 700 };
 
     juce::TextButton newButton { "NEW" }, resetButton { "INIT" };
+    // Drei Striche wie bei den anderen Plugins
+    struct MenuButton : juce::Button
+    {
+        MenuButton() : juce::Button ("Settings") {}
+        void paintButton (juce::Graphics&, bool over, bool) override;
+    } menuButton;
+    void showMenu();
+    int lastKeyBase = -1;
+    bool lastLearn = false;
     float scale = 1.0f;
     void repaintArea (juce::Rectangle<int> r) { repaint (r.toFloat().transformedBy (juce::AffineTransform::scale (scale)).getSmallestIntegerContainer().expanded (2)); }
 
